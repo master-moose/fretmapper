@@ -1,0 +1,264 @@
+.fretboard-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(30, 30, 35, 0.9), rgba(20, 20, 25, 0.95));
+  border-radius: 16px;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.fretboard {
+  display: flex;
+  flex-direction: column;
+  min-width: fit-content;
+}
+
+/* Fret Numbers Row */
+.fret-numbers {
+  display: flex;
+  gap: 0;
+  padding-left: 50px;
+  margin-bottom: 8px;
+}
+
+.fret-number {
+  width: 50px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.fret-number.nut-label {
+  width: 30px;
+}
+
+/* Strings Container */
+.strings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: linear-gradient(
+    180deg,
+    #2a1810 0%,
+    #3d2517 20%,
+    #4a2c1c 50%,
+    #3d2517 80%,
+    #2a1810 100%
+  );
+  border-radius: 8px;
+  padding: 12px 0;
+  box-shadow: 
+    inset 0 2px 10px rgba(0, 0, 0, 0.5),
+    0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* String Row */
+.string-row {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  position: relative;
+}
+
+/* String wire effect */
+.string-row::after {
+  content: '';
+  position: absolute;
+  left: 50px;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    #c0c0c0 0%, 
+    #e8e8e8 50%, 
+    #c0c0c0 100%
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Thicker strings for lower notes */
+.string-row:nth-child(1)::after { height: 5px; background: linear-gradient(90deg, #888 0%, #aaa 50%, #888 100%); }
+.string-row:nth-child(2)::after { height: 4px; background: linear-gradient(90deg, #999 0%, #bbb 50%, #999 100%); }
+.string-row:nth-child(3)::after { height: 3px; }
+.string-row:nth-child(4)::after { height: 2.5px; }
+.string-row:nth-child(5)::after { height: 2px; }
+
+/* String Label */
+.string-label {
+  width: 50px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Frets Container */
+.frets {
+  display: flex;
+  gap: 0;
+  z-index: 1;
+}
+
+/* Individual Fret */
+.fret {
+  width: 50px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fret.nut {
+  width: 30px;
+  background: linear-gradient(90deg, 
+    #f5f5dc 0%, 
+    #fffff0 50%, 
+    #f5f5dc 100%
+  );
+  border-radius: 2px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Fret Wire */
+.fret-wire {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, 
+    #d4af37 0%, 
+    #ffd700 30%, 
+    #d4af37 50%,
+    #b8860b 100%
+  );
+  box-shadow: 
+    -1px 0 3px rgba(0, 0, 0, 0.3),
+    1px 0 3px rgba(255, 215, 0, 0.2);
+}
+
+/* Note Dot */
+.note-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+  position: relative;
+}
+
+.note-dot.in-scale {
+  background: linear-gradient(145deg, #4a9eff, #2d7dd2);
+  box-shadow: 
+    0 4px 15px rgba(74, 158, 255, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.note-dot.root {
+  background: linear-gradient(145deg, #ff6b6b, #ee5a5a);
+  box-shadow: 
+    0 4px 20px rgba(255, 107, 107, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  animation: pulse-root 1.5s ease-in-out infinite;
+}
+
+.note-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.5px;
+}
+
+/* Fret Markers Row */
+.fret-markers {
+  display: flex;
+  gap: 0;
+  padding-left: 50px;
+  margin-top: 8px;
+}
+
+.marker-space {
+  width: 50px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marker-space.nut-space {
+  width: 30px;
+}
+
+.marker {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #666, #444);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(74, 158, 255, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3); }
+}
+
+@keyframes pulse-root {
+  0%, 100% { 
+    box-shadow: 0 4px 20px rgba(255, 107, 107, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+  }
+  50% { 
+    box-shadow: 0 6px 25px rgba(255, 107, 107, 0.7), 0 2px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.15);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fret {
+    width: 40px;
+  }
+  
+  .fret-number, .marker-space {
+    width: 40px;
+  }
+  
+  .note-dot {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .note-label {
+    font-size: 9px;
+  }
+}
